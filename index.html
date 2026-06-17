@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Virtual Piano - XY Pad</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="camera-container">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="video-canvas"></canvas>
+        <canvas id="overlay-canvas"></canvas>
+      </div>
+
+      <aside id="status-widget">
+        <div class="status-title">STATUS</div>
+        <div class="status-row"><span class="status-label">Root:</span> <span id="status-root">---</span></div>
+        <div class="status-row"><span class="status-label">Chord:</span> <span id="status-chord">---</span></div>
+        <div class="status-row"><span class="status-label">Hand Position:</span></div>
+        <div class="status-row status-position"><span id="status-position">[X: ---, Y: ---]</span></div>
+      </aside>
+
+      <footer id="control-bar">
+        <label class="control-item">
+          <span class="control-label">MODE</span>
+          <select id="mode">
+            <option value="xy-matrix" selected>XY-Matrix</option>
+          </select>
+        </label>
+        <label class="control-item control-check">
+          <input type="checkbox" id="snap" checked />
+          <span class="control-label">SNAP</span>
+        </label>
+        <label class="control-item">
+          <span class="control-label">SCALE</span>
+          <select id="scale">
+            <option value="minor-pentatonic" selected>Minor Pentatonic</option>
+            <option value="major">Major</option>
+            <option value="minor">Minor</option>
+            <option value="dorian">Dorian</option>
+            <option value="mixolydian">Mixolydian</option>
+          </select>
+        </label>
+        <label class="control-item">
+          <span class="control-label">SYNTH</span>
+          <select id="synth">
+            <option value="polysynth-sine" selected>PolySynth (Sine)</option>
+            <option value="sine">Sine</option>
+            <option value="triangle">Triangle</option>
+            <option value="square">Square</option>
+            <option value="sawtooth">Sawtooth</option>
+          </select>
+        </label>
+        <label class="control-item">
+          <span class="control-label">RANGE</span>
+          <select id="range">
+            <option value="4" selected>4 Oct</option>
+            <option value="2">2 Oct</option>
+            <option value="3">3 Oct</option>
+          </select>
+        </label>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
